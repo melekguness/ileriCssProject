@@ -74,7 +74,6 @@
           <tr><th scope="row">Anabilim Dalı</th><td data-bind="person.division"></td></tr>
           <tr><th scope="row">Bilim Alanı</th><td data-bind="person.scienceField"></td></tr>
           <tr><th scope="row">E-posta</th><td><a href="mailto:ertugrul.cam@samsun.edu.tr" data-bind="person.email"></a></td></tr>
-          <tr><th scope="row">Akademik Profiller</th><td><ul class="profiles" data-render="profiles"></ul></td></tr>
         </table>
       </div>
       <dl class="id-card__stats">
@@ -83,6 +82,11 @@
         <div><dt>Scholar atıf</dt><dd data-bind="metrics.scholar.citations"></dd></div>
         <div><dt>Scholar h-indeks</dt><dd data-bind="metrics.scholar.hIndex"></dd></div>
       </dl>
+    </section>
+
+    <section class="card ap-profiles" aria-labelledby="apl">
+      <h2 id="apl" class="panel__h">Akademik Profiller</h2>
+      <ul class="profiles" data-render="profiles"></ul>
     </section>
 
     <!-- Sekmeler (ARIA tabs) -->
