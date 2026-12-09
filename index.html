@@ -50,6 +50,7 @@
       <a href="#idari" data-tab-link="idari">İdari Görevler</a>
       <a href="#editorluk" data-tab-link="editorluk">Editörlük</a>
       <a href="#oduller" data-tab-link="oduller">Ödüller</a>
+      <a href="#akademikprofil" data-tab-link="akademikprofil">Akademik Profil</a>
     </nav>
   </div>
 </header>
@@ -94,6 +95,7 @@
       <button role="tab" id="t-idari" aria-controls="p-idari" aria-selected="false" tabindex="-1">İdari Görevler</button>
       <button role="tab" id="t-editorluk" aria-controls="p-editorluk" aria-selected="false" tabindex="-1">Editörlük</button>
       <button role="tab" id="t-oduller" aria-controls="p-oduller" aria-selected="false" tabindex="-1">Ödüller</button>
+      <button role="tab" id="t-akademikprofil" aria-controls="p-akademikprofil" aria-selected="false" tabindex="-1">Akademik Profil</button>
     </div>
 
     <section class="panel" role="tabpanel" id="p-ozgecmis" aria-labelledby="t-ozgecmis" tabindex="0">
@@ -145,6 +147,21 @@
     <section class="panel" role="tabpanel" id="p-oduller" aria-labelledby="t-oduller" tabindex="0" hidden>
       <h3 class="panel__h">Ödüller</h3>
       <ul data-render="awards"></ul>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-akademikprofil" aria-labelledby="t-akademikprofil" tabindex="0" hidden>
+      <div class="grid2">
+        <div>
+          <h3 class="panel__h">Yıllara Göre Yayınlar</h3>
+          <div data-render="yearChart"></div>
+          <h3 class="panel__h">Yayın Türü Dağılımı</h3>
+          <div data-render="typeBars"></div>
+        </div>
+        <div>
+          <h3 class="panel__h">Atıf ve h-indeks</h3>
+          <div data-render="metricBars"></div>
+        </div>
+      </div>
     </section>
 
   </div>

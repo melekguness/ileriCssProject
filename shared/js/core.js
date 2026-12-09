@@ -511,6 +511,25 @@
       <div class="sr-only"><table><caption>Yıllara göre yayın sayısı</caption><tr><th>Yıl</th>${types.map((t) => `<th>${TYPES[t].label}</th>`).join("")}</tr>${data.map((d) => `<tr><td>${d.y}</td>${d.v.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</table></div>`;
   };
 
+  const hbar = (label, v, max, mod = "") => `<div class="hbar"><span class="hbar__label">${U.esc(label)}</span><span class="hbar__track"><span class="hbar__fill ${mod}" style="--w:${v ? (v / max) * 100 : 0}%"></span></span><span class="hbar__v">${v == null ? "—" : U.num(v)}</span></div>`;
+
+  R.metricBars = (el) => {
+    const fields = [["Atıf sayısı", "citations"], ["h-indeks", "hIndex"]];
+    const sources = [["scopus", "Scopus"], ["wos", "Web of Science"]];
+    el.innerHTML = fields.map(([title, f]) => {
+      const vals = sources.map(([k, l]) => ({ l, v: CV.metrics[k]?.[f] }));
+      const max = Math.max(1, ...vals.map((x) => x.v || 0));
+      return `<div class="hbar-group"><h4 class="hbar-group__h">${title}</h4>${vals.map((x) => hbar(x.l, x.v, max)).join("")}</div>`;
+    }).join("");
+  };
+
+  R.typeBars = (el) => {
+    const types = ["intl", "natl", "conf", "book"];
+    const rows = types.map((t) => ({ t, v: pubs.filter((p) => p.type === t).length }));
+    const max = Math.max(1, ...rows.map((r) => r.v));
+    el.innerHTML = rows.map((r) => hbar(TYPES[r.t].label, r.v, max, `hbar__fill--${r.t}`)).join("");
+  };
+
   /* Ortak alt bilgi (footer) — data-links="#id:Etiket,#id2:Etiket2" */
   R.siteFooter = (el) => {
     const links = (el.dataset.links || "").split(",").map((x) => x.trim()).filter(Boolean).map((x) => x.split(":"));
@@ -676,6 +695,7 @@
     for (const key of Object.keys(METRIC_SOURCES)) {
       CV.metrics[key] = Object.assign(CV.metrics[key] || {}, data?.[key]);
     }
+    document.querySelectorAll('[data-render="metricBars"]').forEach(R.metricBars);
     document.querySelectorAll('[data-bind^="metrics."]').forEach((el) => {
       if (resolve(el.dataset.bind) === undefined) el.textContent = "—";
     });
