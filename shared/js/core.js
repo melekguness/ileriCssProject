@@ -527,8 +527,7 @@
       <div class="sf__col"><h2 class="sf__h">Akademik Profiller</h2>${prof.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${U.esc(p.label)}${U.newTab}</a>`).join("")}</div>
       <div class="sf__col"><h2 class="sf__h">İletişim</h2>
         <a href="mailto:${CV.person.email}">${U.esc(CV.person.email)}</a>
-        <a href="https://samsun.edu.tr/" target="_blank" rel="noopener">samsun.edu.tr${U.newTab}</a>
-        <button type="button" class="sf__print" data-print>Özgeçmişi yazdır</button></div>
+        <a href="https://samsun.edu.tr/" target="_blank" rel="noopener">samsun.edu.tr${U.newTab}</a></div>
     </div>
     <div class="sf__bottom"><div class="wrap sf__bottom-in"><span>© ${nowYear} Prof. Dr. ${U.esc(CV.person.name)}. Tüm hakları saklıdır.</span><span>${U.esc(CV.person.university)}</span></div></div>`;
   };
@@ -581,8 +580,6 @@
     top.href = "#top"; top.className = "to-top"; top.setAttribute("aria-label", "Sayfanın başına dön"); top.innerHTML = U.icon.up;
     if (window.self === window.top) document.body.append(top); // vitrin önizlemesinde (iframe) gösterilmez
     addEventListener("scroll", () => top.classList.toggle("is-visible", scrollY > 900), { passive: true });
-    // Yazdır düğmeleri
-    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => print()));
     // Yıl
     document.querySelectorAll("[data-year]").forEach((y) => (y.textContent = nowYear));
   }
