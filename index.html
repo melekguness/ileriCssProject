@@ -49,6 +49,7 @@
       <a href="#dersler" data-tab-link="dersler">Dersler</a>
       <a href="#idari" data-tab-link="idari">İdari Görevler</a>
       <a href="#editorluk" data-tab-link="editorluk">Editörlük</a>
+      <a href="#oduller" data-tab-link="oduller">Ödüller</a>
     </nav>
   </div>
 </header>
@@ -92,6 +93,7 @@
       <button role="tab" id="t-dersler" aria-controls="p-dersler" aria-selected="false" tabindex="-1">Dersler</button>
       <button role="tab" id="t-idari" aria-controls="p-idari" aria-selected="false" tabindex="-1">İdari Görevler</button>
       <button role="tab" id="t-editorluk" aria-controls="p-editorluk" aria-selected="false" tabindex="-1">Editörlük</button>
+      <button role="tab" id="t-oduller" aria-controls="p-oduller" aria-selected="false" tabindex="-1">Ödüller</button>
     </div>
 
     <section class="panel" role="tabpanel" id="p-ozgecmis" aria-labelledby="t-ozgecmis" tabindex="0">
@@ -104,7 +106,6 @@
           <h3 class="panel__h">Eğitim Bilgileri</h3><ol data-render="education"></ol>
         </div>
         <div>
-          <h3 class="panel__h">Ödüller</h3><ul data-render="awards"></ul>
           <h3 class="panel__h">Yurt Dışı Deneyim</h3><ul data-render="international"></ul>
           <h3 class="panel__h">Akademik Unvanlar</h3><ol data-render="ranks"></ol>
         </div>
@@ -139,6 +140,11 @@
     <section class="panel" role="tabpanel" id="p-editorluk" aria-labelledby="t-editorluk" tabindex="0" hidden>
       <h3 class="panel__h">Editörlük</h3>
       <div data-render="editorships"></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-oduller" aria-labelledby="t-oduller" tabindex="0" hidden>
+      <h3 class="panel__h">Ödüller</h3>
+      <ul data-render="awards"></ul>
     </section>
 
   </div>
