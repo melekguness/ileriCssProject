@@ -660,55 +660,14 @@
   // şablona özel küçük betikler oluşturulmuş bileşenleri bulabilsin.
   init();
 
-  const METRICS_LIVE = "https://avesis.samsun.edu.tr/ertugrul.cam/basarilar";
   const METRICS_FILE = "assets/data/metrics.json";
-  const METRIC_LABELS = {
-    "Yayın": ["totals", "publications"],
-    "Yayın (WoS)": ["wos", "publications"],
-    "Yayın (Scopus)": ["scopus", "publications"],
-    "Atıf (Scopus)": ["scopus", "citations"],
-    "H-İndeks (Scopus)": ["scopus", "hIndex"],
-    "Atıf (Scholar)": ["scholar", "citations"],
-    "H-İndeks (Scholar)": ["scholar", "hIndex"],
-    "Atıf (TrDizin)": ["trdizin", "citations"],
-    "H-İndeks (TrDizin)": ["trdizin", "hIndex"],
-    "Atıf (Diğer Toplam)": ["other", "citations"],
-    "Proje": ["totals", "projects"],
-    "Tez Danışmanlığı": ["totals", "theses"],
-    "Açık Erişim": ["totals", "openAccess"]
-  };
-
-  function parseLive(html) {
-    const tokens = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, "|").split("|").map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
-    const out = {};
-    tokens.forEach((tok, i) => {
-      const target = METRIC_LABELS[tok];
-      const raw = tokens[i + 1];
-      if (!target || !/^[\d.]+$/.test(raw || "")) return;
-      const [group, field] = target;
-      (out[group] = out[group] || {})[field] = Number(raw.replace(/\./g, ""));
-    });
-    return out.scopus?.citations !== undefined && out.scholar?.citations !== undefined ? out : null;
-  }
-
-  async function fetchWithTimeout(url, ms) {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), ms);
-    try { return await fetch(url, { signal: ctl.signal }); } finally { clearTimeout(timer); }
-  }
 
   async function loadMetrics() {
     let data = null;
     try {
-      const res = await fetchWithTimeout(METRICS_LIVE, 4000);
-      if (res.ok) data = parseLive(await res.text());
+      const res = await fetch(METRICS_FILE);
+      if (res.ok) data = await res.json();
     } catch (_) { data = null; }
-    if (!data) {
-      try {
-        const res = await fetchWithTimeout(METRICS_FILE, 4000);
-        if (res.ok) data = await res.json();
-      } catch (_) { data = null; }
-    }
     for (const key of Object.keys(data || {})) {
       CV.metrics[key] = Object.assign(CV.metrics[key] || {}, data[key]);
     }
