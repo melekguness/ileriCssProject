@@ -643,4 +643,46 @@
   // Betikler <body> sonunda yüklendiği için DOM hazırdır; hemen çalıştırılır ki
   // şablona özel küçük betikler oluşturulmuş bileşenleri bulabilsin.
   init();
+
+  const METRICS_LIVE = "https://avesis.samsun.edu.tr/ertugrul.cam";
+  const METRICS_FILE = "assets/data/metrics.json";
+  const METRIC_SOURCES = { scopus: "Scopus", wos: "(?:WoS|Web of Science)" };
+
+  function parseLive(html) {
+    const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    const out = {};
+    for (const [key, label] of Object.entries(METRIC_SOURCES)) {
+      const m = text.match(new RegExp(label + "[^]{0,200}?At[ıi]f[^0-9]{0,40}([\\d.]+)[^]{0,120}?h-?[iİ]ndeks[^0-9]{0,40}(\\d+)", "i"));
+      if (m) out[key] = { citations: Number(m[1].replace(/\./g, "")), hIndex: Number(m[2]) };
+    }
+    return Object.keys(out).length === Object.keys(METRIC_SOURCES).length ? out : null;
+  }
+
+  async function fetchWithTimeout(url, ms) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    try { return await fetch(url, { signal: ctl.signal }); } finally { clearTimeout(timer); }
+  }
+
+  async function loadMetrics() {
+    let data = null;
+    try {
+      const res = await fetchWithTimeout(METRICS_LIVE, 4000);
+      if (res.ok) data = parseLive(await res.text());
+    } catch (_) { data = null; }
+    if (!data) {
+      try {
+        const res = await fetchWithTimeout(METRICS_FILE, 4000);
+        if (res.ok) data = await res.json();
+      } catch (_) { data = null; }
+    }
+    for (const key of Object.keys(METRIC_SOURCES)) {
+      CV.metrics[key] = Object.assign(CV.metrics[key] || {}, data?.[key]);
+    }
+    document.querySelectorAll('[data-bind^="metrics."]').forEach((el) => {
+      if (resolve(el.dataset.bind) === undefined) el.textContent = "—";
+    });
+    bind();
+  }
+  loadMetrics();
 })();

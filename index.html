@@ -42,11 +42,13 @@
     </a>
     <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç/kapat"><span></span></button>
     <nav id="menu" class="menu" aria-label="Ana menü">
-      <a href="#profil" data-tab-link="ozgecmis">Özgeçmiş</a>
-      <a href="#profil" data-tab-link="yayinlar">Yayınlar</a>
-      <a href="#profil" data-tab-link="projeler">Projeler</a>
-      <a href="#profil" data-tab-link="tezler">Tezler</a>
-      <a href="#profil" data-tab-link="idari">İdari Görevler</a>
+      <a href="#ozgecmis" data-tab-link="ozgecmis">Özgeçmiş</a>
+      <a href="#yayinlar" data-tab-link="yayinlar">Yayınlar</a>
+      <a href="#projeler" data-tab-link="projeler">Projeler</a>
+      <a href="#tezler" data-tab-link="tezler">Tezler</a>
+      <a href="#dersler" data-tab-link="dersler">Dersler</a>
+      <a href="#idari" data-tab-link="idari">İdari Görevler</a>
+      <a href="#editorluk" data-tab-link="editorluk">Editörlük</a>
     </nav>
   </div>
 </header>
@@ -162,7 +164,11 @@
         if (k !== undefined) { e.preventDefault(); select(tabs[(k + tabs.length) % tabs.length]); }
       });
     });
-    document.querySelectorAll("[data-tab-link]").forEach((a) => a.addEventListener("click", () => select(document.getElementById("t-" + a.dataset.tabLink), false)));
+    document.querySelectorAll("[data-tab-link]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      select(document.getElementById("t-" + a.dataset.tabLink), false);
+      document.getElementById("profil").scrollIntoView({ behavior: "smooth" });
+    }));
     addEventListener("hashchange", () => { const t = document.getElementById("t-" + location.hash.slice(1)); if (t) { select(t, false); document.getElementById("profil").scrollIntoView({ behavior: "smooth" }); } });
     const start = document.getElementById("t-" + location.hash.slice(1));
     if (start) select(start, false);

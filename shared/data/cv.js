@@ -51,8 +51,8 @@ window.CV = {
   bioIsDraft: true,
 
   metrics: {
-    wos:    { label: "Web of Science", publications: 30, citations: 1431, hIndex: 20, updated: "22.11.2026" },
-    scopus: { label: "Scopus",         publications: 38, citations: 1921, hIndex: 21, updated: "12.11.2026" }
+    wos:    { label: "Web of Science", publications: 30, updated: "22.11.2026" },
+    scopus: { label: "Scopus",         publications: 38, updated: "12.11.2026" }
   },
 
   profiles: [
