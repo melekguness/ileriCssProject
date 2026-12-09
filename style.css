@@ -1,0 +1,94 @@
+/* Şablon 4
+   samsun.edu.tr görsel dilinin uzantısı: Open Sans, #044074, #E9EEF5 zemin, kart + sekme düzeni. */
+@layer concept {
+  :root { --bg: var(--su-bg); --surface: #fff; --accent: var(--su-blue); --accent-2: var(--su-red); --accent-3: var(--su-green); --line: #dde5ef;
+    --f-sans: "Open Sans", system-ui, sans-serif; --merri: "Merriweather", Georgia, serif; }
+  body { background: var(--bg); }
+  .linklike { text-decoration: underline; color: inherit; font-size: inherit; }
+
+  .util { background: var(--su-blue-800); color: #c4d3e6; font-size: var(--t-xs); }
+  .util__in { display: flex; gap: var(--s-5); padding-block: .55rem; }
+  .util a { text-decoration: none; color: inherit; } .util a:hover { color: #fff; }
+  .util__right { margin-left: auto; }
+  @media (max-width: 560px) { .util__in a:nth-child(2) { display: none; } }
+
+  .hdr { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); transition: box-shadow var(--dur); }
+  .hdr.is-scrolled { box-shadow: 0 4px 18px -10px rgb(4 64 116 / .35); }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-5); height: 4.6rem; }
+  .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; margin-right: auto; }
+  .brand__mark { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--su-blue); color: #fff; font: 900 1rem var(--merri); box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--su-blue); }
+  .brand__txt { display: grid; line-height: 1.2; }
+  .brand__txt b { color: var(--su-blue); font-size: 1.02rem; }
+  .brand__txt small { color: var(--muted); font-size: var(--t-xs); }
+  .menu { display: flex; gap: .2rem; }
+  .menu a { text-decoration: none; color: var(--su-blue); font-weight: 600; font-size: var(--t-sm); padding: .6rem .8rem; border-radius: var(--r-sm); }
+  .menu a:hover { background: var(--su-blue-50); }
+  @media (max-width: 900px) {
+    .menu { position: fixed; inset: 4.6rem 0 auto; flex-direction: column; background: #fff; padding: var(--s-3) var(--gutter) var(--s-5); box-shadow: var(--shadow-2); transform: translateY(-140%); transition: transform var(--dur) var(--ease); }
+    .menu.is-open { transform: none; }
+    .menu a { padding: .9rem .6rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+  }
+
+  .pagehead { background: linear-gradient(90deg, var(--su-blue) 0%, var(--su-blue-800) 100%); color: #fff; padding-block: var(--s-5) 4.5rem; }
+  .crumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: var(--t-xs); color: #c4d3e6; }
+  .crumb a { color: #fff; }
+  .pagehead__h { font: 700 var(--t-xl) var(--merri); margin-top: .5rem; }
+
+  .card { background: #fff; border-radius: 6px; box-shadow: 0 2px 12px rgb(4 64 116 / .07); }
+  .id-card { display: grid; grid-template-columns: 180px 1fr 260px; gap: var(--s-6); padding: var(--s-6); margin-top: -3rem; position: relative; }
+  .id-card__photo { width: 180px; aspect-ratio: 4 / 5; object-position: 50% 22%; object-fit: cover; border-radius: 4px; border: 4px solid #fff; box-shadow: 0 4px 14px rgb(0 0 0 / .12); }
+  .id-card__name { font: 900 var(--t-xl)/1.2 var(--merri); color: var(--su-blue); }
+  .id-card__role { color: var(--su-red); font-weight: 700; margin: .3rem 0 var(--s-4); }
+  .kv th, .kv td { text-align: left; padding: .45rem 0; border-bottom: 1px solid #eef2f7; font-size: var(--t-sm); vertical-align: top; }
+  .kv th { width: 9rem; color: var(--muted); font-weight: 600; padding-right: 1rem; }
+  .kv a { color: var(--su-blue); }
+  .id-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 6px; overflow: hidden; align-self: start; }
+  .id-card__stats > div { background: var(--su-blue-50); padding: var(--s-4); }
+  .id-card__stats dt { font-size: var(--t-xs); color: var(--muted); }
+  .id-card__stats dd { font: 700 var(--t-xl) var(--f-sans); color: var(--su-blue); }
+  @media (max-width: 1000px) { .id-card { grid-template-columns: 150px 1fr; } .id-card__photo { width: 150px; } .id-card__stats { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 600px) { .id-card { grid-template-columns: 1fr; padding: var(--s-5); } .id-card__photo { width: 130px; margin-top: 0; } .id-card__stats { grid-template-columns: 1fr 1fr; } .kv th { width: 7rem; } }
+
+  /* Sekmeler → mobilde yatay kaydırma */
+  .tabs { display: flex; gap: .25rem; margin-top: var(--s-6); overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x mandatory; }
+  .tabs [role="tab"] { scroll-snap-align: start; flex: none; padding: .85rem 1.2rem; background: #fff; color: var(--n-600); font-weight: 600; font-size: var(--t-sm); border-radius: 6px 6px 0 0; border-bottom: 3px solid transparent; transition: color var(--dur), border-color var(--dur), background var(--dur); }
+  .tabs [role="tab"] small { font: 500 .88em var(--f-mono); opacity: .75; }
+  .tabs [role="tab"]:hover { color: var(--su-blue); }
+  .tabs [role="tab"][aria-selected="true"] { background: var(--su-blue); color: #fff; border-color: var(--su-red); }
+  .panel { background: #fff; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 0 6px 6px 6px; box-shadow: 0 2px 12px rgb(4 64 116 / .07); }
+  .panel__h { font: 700 var(--t-lg) var(--merri); color: var(--su-blue); margin: 0 0 var(--s-4); padding-bottom: .5rem; border-bottom: 2px solid var(--su-bg); }
+  .panel__h::before { content: ""; display: inline-block; width: 4px; height: .9em; background: var(--su-red); margin-right: .55rem; vertical-align: -.05em; }
+  .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-7); }
+  .grid2 + .grid2 { margin-top: var(--s-6); }
+  .grid2 > div > .panel__h:not(:first-child) { margin-top: var(--s-6); }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; gap: var(--s-5); } }
+  .prose { display: grid; gap: var(--s-4); font-size: var(--t-md); line-height: 1.7; }
+  .bullets li { padding: .45rem 0 .45rem 1.2rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .bullets li::before { content: ""; position: absolute; left: 0; top: 1rem; width: 6px; height: 6px; background: var(--su-green); border-radius: 50%; }
+  .chip { border-radius: 4px; }
+  .chip[aria-pressed="true"] { background: var(--su-blue); }
+  .pub__title { font-size: var(--t-sm); }
+  .tbl th { background: var(--su-blue-50); color: var(--su-blue); }
+
+  .contact-card { padding: clamp(1.25rem, 3vw, 2.5rem); margin-block: var(--s-6) var(--s-8); }
+  .profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-3); }
+
+  .ftr { background: var(--su-blue-800); color: #c4d3e6; font-size: var(--t-sm); padding-block: var(--s-6) var(--s-8); }
+  .ftr__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); }
+  .ftr b { color: #fff; }
+  .ftr__r { text-align: right; }
+  @media (max-width: 600px) { .ftr__r { text-align: left; } }
+
+  /* Logo */
+  .brand__mark { width: 54px; height: auto; aspect-ratio: auto; background: none; box-shadow: none; border-radius: 0; }
+  .ftr__brand { display: flex; gap: var(--s-4); align-items: flex-start; }
+
+  /* Navbar + alt bilgi */
+  .menu .menu__cta { background: var(--su-blue); color: #fff; margin-left: .4rem; }
+  .menu .menu__cta:hover { background: var(--su-blue-800); }
+  @media (max-width: 900px) { .menu .menu__cta { margin: var(--s-3) 0 0; text-align: center; border-radius: var(--r-sm); } }
+  .sf { --sf-font: "Merriweather", Georgia, serif; }
+
+  @media (max-width: 900px) { .util a { display: inline-flex; align-items: center; min-height: 40px; } .util__in { padding-block: 0; } }
+  @media (max-width: 900px) { .crumb a { display: inline-flex; align-items: center; min-height: 40px; } .crumb { align-items: center; gap: 0 .5rem; } }
+}

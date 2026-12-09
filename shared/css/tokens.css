@@ -1,0 +1,81 @@
+/* =====================================================================
+   TASARIM TOKEN'LARI — Samsun Üniversitesi kurumsal renk paleti
+   Resmî kurumsal renk kodları: #044074 · #BB001B · #1C7373
+   (samsun.edu.tr "Kurumsal Renk Kodları" + site :root değişkenleri)
+   Tüm şablonlar bu değişkenleri kullanır; şablon dosyaları yalnızca
+   rol değişkenlerini (--bg, --ink, --accent …) yeniden eşler.
+   ===================================================================== */
+@layer reset, tokens, base, components, concept, utilities;
+
+@layer tokens {
+:root {
+  /* — Kurumsal ana renkler — */
+  --su-blue:  #044074;
+  --su-red:   #BB001B;
+  --su-green: #1C7373;
+
+  /* — Kurumsal renklerden türetilmiş tonlar (color-mix ile) — */
+  --su-blue-900: #021f3a;
+  --su-blue-800: #002d55;               /* samsun.edu.tr --color-theme-dark */
+  --su-blue-700: color-mix(in oklab, var(--su-blue) 85%, black);
+  --su-blue-300: color-mix(in oklab, var(--su-blue) 45%, white);
+  --su-blue-100: color-mix(in oklab, var(--su-blue) 10%, white);
+  --su-blue-50:  #f1f6fb;               /* samsun.edu.tr --color-hover */
+  --su-bg:       #e9eef5;               /* samsun.edu.tr --color-bg */
+
+  --su-red-700:  color-mix(in oklab, var(--su-red) 82%, black);
+  --su-red-100:  color-mix(in oklab, var(--su-red) 9%, white);
+
+  --su-green-700: color-mix(in oklab, var(--su-green) 80%, black);
+  --su-green-300: color-mix(in oklab, var(--su-green) 50%, white);
+  --su-green-100: color-mix(in oklab, var(--su-green) 10%, white);
+
+  /* — Nötrler — */
+  --n-0:   #ffffff;
+  --n-50:  #f7f8fa;
+  --n-100: #eef1f5;
+  --n-200: #dde3ea;
+  --n-400: #9aa4b1;
+  --n-600: #5b6472;
+  --n-800: #2a3140;
+  --n-900: #131722;                     /* samsun.edu.tr --color-black */
+
+  /* — Rol değişkenleri (şablonlar bunları değiştirir) — */
+  --bg: var(--n-0);
+  --surface: var(--n-0);
+  --ink: var(--n-900);
+  --muted: var(--n-600);
+  --line: var(--n-200);
+  --accent: var(--su-blue);
+  --accent-2: var(--su-red);
+  --accent-3: var(--su-green);
+  --focus: var(--su-red);
+
+  /* — Tipografi — */
+  --f-sans: "Inter", "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Akışkan tip ölçeği (320px → 1440px) */
+  --t-xs: clamp(.8rem, .78rem + .1vw, .85rem);
+  --t-sm: clamp(.9rem, .87rem + .12vw, .96rem);
+  --t-md: clamp(1rem, .96rem + .18vw, 1.08rem);
+  --t-lg: clamp(1.18rem, 1.08rem + .45vw, 1.4rem);
+  --t-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem);
+  --t-2xl: clamp(2rem, 1.5rem + 2.4vw, 3.3rem);
+  --t-3xl: clamp(2.6rem, 1.6rem + 4.6vw, 5.4rem);
+
+  /* — Boşluk, köşe, gölge, hareket — */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem;
+  --r-sm: 4px; --r-md: 10px; --r-lg: 18px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(2 31 58 / .06), 0 2px 8px rgb(2 31 58 / .05);
+  --shadow-2: 0 10px 30px -12px rgb(2 31 58 / .25);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: .35s;
+
+  --wrap: 1200px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 4.25rem;
+}
+}
