@@ -1,4 +1,8 @@
 {
-  "scopus": { "citations": 1921, "hIndex": 21 },
-  "wos": { "citations": 1431, "hIndex": 20 }
+  "scopus": { "publications": 40, "citations": 1928, "hIndex": 21 },
+  "scholar": { "citations": 3023, "hIndex": 25 },
+  "wos": { "publications": 26, "citations": 1431, "hIndex": 20 },
+  "trdizin": { "citations": 26, "hIndex": 3 },
+  "other": { "citations": 28 },
+  "totals": { "publications": 133, "projects": 39, "theses": 24, "openAccess": 7 }
 }

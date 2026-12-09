@@ -515,7 +515,7 @@
 
   R.metricBars = (el) => {
     const fields = [["Atıf sayısı", "citations"], ["h-indeks", "hIndex"]];
-    const sources = [["scopus", "Scopus"], ["wos", "Web of Science"]];
+    const sources = [["scopus", "Scopus"], ["scholar", "Google Scholar"]];
     el.innerHTML = fields.map(([title, f]) => {
       const vals = sources.map(([k, l]) => ({ l, v: CV.metrics[k]?.[f] }));
       const max = Math.max(1, ...vals.map((x) => x.v || 0));
@@ -660,18 +660,35 @@
   // şablona özel küçük betikler oluşturulmuş bileşenleri bulabilsin.
   init();
 
-  const METRICS_LIVE = "https://avesis.samsun.edu.tr/ertugrul.cam";
+  const METRICS_LIVE = "https://avesis.samsun.edu.tr/ertugrul.cam/basarilar";
   const METRICS_FILE = "assets/data/metrics.json";
-  const METRIC_SOURCES = { scopus: "Scopus", wos: "(?:WoS|Web of Science)" };
+  const METRIC_LABELS = {
+    "Yayın": ["totals", "publications"],
+    "Yayın (WoS)": ["wos", "publications"],
+    "Yayın (Scopus)": ["scopus", "publications"],
+    "Atıf (Scopus)": ["scopus", "citations"],
+    "H-İndeks (Scopus)": ["scopus", "hIndex"],
+    "Atıf (Scholar)": ["scholar", "citations"],
+    "H-İndeks (Scholar)": ["scholar", "hIndex"],
+    "Atıf (TrDizin)": ["trdizin", "citations"],
+    "H-İndeks (TrDizin)": ["trdizin", "hIndex"],
+    "Atıf (Diğer Toplam)": ["other", "citations"],
+    "Proje": ["totals", "projects"],
+    "Tez Danışmanlığı": ["totals", "theses"],
+    "Açık Erişim": ["totals", "openAccess"]
+  };
 
   function parseLive(html) {
-    const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    const tokens = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, "|").split("|").map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
     const out = {};
-    for (const [key, label] of Object.entries(METRIC_SOURCES)) {
-      const m = text.match(new RegExp(label + "[^]{0,200}?At[ıi]f[^0-9]{0,40}([\\d.]+)[^]{0,120}?h-?[iİ]ndeks[^0-9]{0,40}(\\d+)", "i"));
-      if (m) out[key] = { citations: Number(m[1].replace(/\./g, "")), hIndex: Number(m[2]) };
-    }
-    return Object.keys(out).length === Object.keys(METRIC_SOURCES).length ? out : null;
+    tokens.forEach((tok, i) => {
+      const target = METRIC_LABELS[tok];
+      const raw = tokens[i + 1];
+      if (!target || !/^[\d.]+$/.test(raw || "")) return;
+      const [group, field] = target;
+      (out[group] = out[group] || {})[field] = Number(raw.replace(/\./g, ""));
+    });
+    return out.scopus?.citations !== undefined && out.scholar?.citations !== undefined ? out : null;
   }
 
   async function fetchWithTimeout(url, ms) {
@@ -692,8 +709,8 @@
         if (res.ok) data = await res.json();
       } catch (_) { data = null; }
     }
-    for (const key of Object.keys(METRIC_SOURCES)) {
-      CV.metrics[key] = Object.assign(CV.metrics[key] || {}, data?.[key]);
+    for (const key of Object.keys(data || {})) {
+      CV.metrics[key] = Object.assign(CV.metrics[key] || {}, data[key]);
     }
     document.querySelectorAll('[data-render="metricBars"]').forEach(R.metricBars);
     document.querySelectorAll('[data-bind^="metrics."]').forEach((el) => {
