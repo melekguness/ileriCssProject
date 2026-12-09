@@ -32,7 +32,7 @@ window.CV = {
     photoNote: "Resmî portre (1312×1199 px), kullanıcı tarafından sağlandı.",
     email: "ertugrul.cam@samsun.edu.tr",
     basicField: "Mühendislik Temel Alanı",
-    scienceField: "Elektrik-Elektronik ve Haberleşme Mühendisliği",
+    scienceField: "Elektrik-Elektronik Mühendisliği",
     researchAreas: [
       "Yenilenebilir Enerji Sistemleri",
       "Elektrik Tesisleri",
