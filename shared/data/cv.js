@@ -61,7 +61,7 @@ window.CV = {
     { key: "scopus",  label: "Scopus",           id: "56127315700",         url: "https://www.scopus.com/authid/detail.uri?authorId=56127315700" },
     { key: "yok",     label: "YÖK Akademik",     id: "39024",               url: "https://akademik.yok.gov.tr/academician-details?authorGuidId=8D2187341BA70056" },
     { key: "avesis",  label: "AVESİS",           id: "ertugrul.cam",        url: "https://avesis.samsun.edu.tr/ertugrul.cam" },
-    { key: "wos",     label: "Researcher ID",    id: "F-1416-2018F",        url: null, note: "CV'de bu biçimde yazılı; AVESİS'te farklı ID (ABB-2611-2020) var — teyit edilecek." }
+    { key: "wos",     label: "Researcher ID",    id: "F-1416-2018F",        url: "https://www.webofscience.com/wos/author/rid/F-1416-2018F", note: "CV'de bu biçimde yazılı; AVESİS'te farklı ID (ABB-2611-2020) var — teyit edilecek." }
   ],
 
   education: [

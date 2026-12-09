@@ -47,7 +47,6 @@
       <a href="#profil" data-tab-link="projeler">Projeler</a>
       <a href="#profil" data-tab-link="tezler">Tezler</a>
       <a href="#profil" data-tab-link="idari">İdari Görevler</a>
-      <a href="#iletisim" class="menu__cta">İletişim</a>
     </nav>
   </div>
 </header>
@@ -71,7 +70,7 @@
           <tr><th scope="row">Anabilim Dalı</th><td data-bind="person.division"></td></tr>
           <tr><th scope="row">Bilim Alanı</th><td data-bind="person.scienceField"></td></tr>
           <tr><th scope="row">E-posta</th><td><a href="mailto:ertugrul.cam@samsun.edu.tr" data-bind="person.email"></a></td></tr>
-          <tr><th scope="row">ORCID</th><td><a href="https://orcid.org/0000-0001-6491-9225" target="_blank" rel="noopener">0000-0001-6491-9225</a></td></tr>
+          <tr><th scope="row">Akademik Profiller</th><td><ul class="profiles" data-render="profiles"></ul></td></tr>
         </table>
       </div>
       <dl class="id-card__stats">
@@ -140,10 +139,6 @@
       <div data-render="editorships"></div>
     </section>
 
-    <section class="card contact-card" id="iletisim" aria-labelledby="ilt">
-      <h2 id="ilt" class="panel__h">İletişim ve Akademik Profiller</h2>
-      <ul class="profiles" data-render="profiles"></ul>
-    </section>
   </div>
 </main>
 
