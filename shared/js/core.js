@@ -169,6 +169,7 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.classList.add("arc");
     el.innerHTML = `
+      <div class="arc__filters">
       <div class="arc__bar" role="search">
         <div class="arc__search">
           ${U.icon.search.replace("<svg", '<svg class="arc__icon"')}
@@ -188,6 +189,7 @@
         <button class="chip" type="button" data-f="topic" data-v="all" aria-pressed="${st.topic === "all"}">Tümü</button>
         ${TOPICS.map((t) => `<button class="chip" type="button" data-f="topic" data-v="${t.k}" aria-pressed="${st.topic === t.k}">${t.label} <small>${pool.filter((p) => p.topics.includes(t.k)).length}</small></button>`).join("")}
       </div>` : ""}
+      </div>
       <div class="arc__meta"><p class="arc__count" aria-live="polite" aria-atomic="true"></p><button class="arc__reset" type="button" hidden>Filtreleri temizle</button></div>
       <div class="arc__list" id="arc-list-${uid}"></div>
       <div class="arc__foot"></div>`;
@@ -547,8 +549,7 @@
       <div class="sf__col"><h2 class="sf__h">İletişim</h2>
         <a href="mailto:${CV.person.email}">${U.esc(CV.person.email)}</a>
         <a href="https://samsun.edu.tr/" target="_blank" rel="noopener">samsun.edu.tr${U.newTab}</a></div>
-    </div>
-    <div class="sf__bottom"><div class="wrap sf__bottom-in"><span>© ${nowYear} Prof. Dr. ${U.esc(CV.person.name)}. Tüm hakları saklıdır.</span><span>${U.esc(CV.person.university)}</span></div></div>`;
+    </div>`;
   };
 
   R.archive = archive;

@@ -1,7 +1,7 @@
 /* =====================================================================
    TEK VERİ KAYNAĞI — Prof. Dr. Ertuğrul Çam
-   Kaynak: "ERTUĞRUL ÇAM (1).pdf" — YÖK Akademik Özgeçmiş, 13 sayfa.
-   Ek kaynak (yalnız e-posta ve AVESİS adresi): AVESİS özgeçmiş PDF'i.
+   Kaynak: "ERTUĞRUL ÇAM (3).pdf" — YÖK Akademik Özgeçmiş, 13 sayfa (en güncel).
+   Çapraz doğrulama: "ERTUĞRUL ÇAM (2).pdf" — AVESİS özgeçmiş PDF'i.
 
    Kurallar:
    - Metinler CV'deki gibidir. Yapılan her düzeltme / birleştirme
@@ -15,8 +15,8 @@
    ===================================================================== */
 window.CV = {
   meta: {
-    source: "YÖK Akademik Özgeçmiş (PDF, 13 sayfa)",
-    processed: "2026-12-01"
+    source: "YÖK Akademik Özgeçmiş (PDF, 13 sayfa) + AVESİS özgeçmiş PDF'i",
+    processed: "2026-12-10"
   },
 
   person: {
@@ -52,7 +52,7 @@ window.CV = {
 
   metrics: {
     wos:    { label: "Web of Science", publications: 30, updated: "22.11.2026" },
-    scopus: { label: "Scopus",         publications: 38, updated: "12.11.2026" }
+    scopus: { label: "Scopus",         publications: 38, updated: "08.12.2026" }
   },
 
   profiles: [
@@ -61,7 +61,7 @@ window.CV = {
     { key: "scopus",  label: "Scopus",           id: "56127315700",         url: "https://www.scopus.com/authid/detail.uri?authorId=56127315700" },
     { key: "yok",     label: "YÖK Akademik",     id: "39024",               url: "https://akademik.yok.gov.tr/academician-details?authorGuidId=8D2187341BA70056" },
     { key: "avesis",  label: "AVESİS",           id: "ertugrul.cam",        url: "https://avesis.samsun.edu.tr/ertugrul.cam" },
-    { key: "wos",     label: "Researcher ID",    id: "F-1416-2018F",        url: "https://www.webofscience.com/wos/author/rid/F-1416-2018F", note: "CV'de bu biçimde yazılı; AVESİS'te farklı ID (ABB-2611-2020) var — teyit edilecek." }
+    { key: "wos",     label: "Researcher ID",    id: "F-1416-2018F",        url: "https://www.webofscience.com/wos/author/rid/F-1416-2018F", note: "YÖK CV'sinde (3) F-1416-2018F yazılı ve esas alındı; AVESİS PDF'inde (2) farklı ID (ABB-2611-2020) var — teyit edilecek." }
   ],
 
   education: [

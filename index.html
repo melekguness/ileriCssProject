@@ -25,15 +25,6 @@
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
 <noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile oluşturulur. Tüm bilgileri görüntülemek için lütfen JavaScript’i etkinleştirin.</p></noscript>
 
-<div class="util">
-  <div class="wrap util__in">
-    <a href="https://avesis.samsun.edu.tr/ertugrul.cam" target="_blank" rel="noopener">AVESİS</a>
-    <a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=8D2187341BA70056" target="_blank" rel="noopener">YÖK Akademik</a>
-    <a href="mailto:ertugrul.cam@samsun.edu.tr">E-Posta</a>
-    <a href="https://samsun.edu.tr/" target="_blank" rel="noopener" class="util__right">samsun.edu.tr</a>
-  </div>
-</div>
-
 <header class="hdr" data-header>
   <div class="wrap hdr__in">
     <a class="brand" href="#top">
@@ -46,7 +37,6 @@
       <a href="#yayinlar" data-tab-link="yayinlar">Yayınlar</a>
       <a href="#projeler" data-tab-link="projeler">Projeler</a>
       <a href="#tezler" data-tab-link="tezler">Tezler</a>
-      <a href="#dersler" data-tab-link="dersler">Dersler</a>
       <a href="#idari" data-tab-link="idari">İdari Görevler</a>
       <a href="#editorluk" data-tab-link="editorluk">Editörlük</a>
       <a href="#oduller" data-tab-link="oduller">Ödüller</a>
@@ -58,8 +48,7 @@
 <main id="icerik">
   <div class="pagehead">
     <div class="wrap">
-      <nav class="crumb" aria-label="Konum"><a href="https://samsun.edu.tr/" target="_blank" rel="noopener">Ana Sayfa</a><span>/</span><span>Rektörlük</span><span>/</span><span aria-current="page">Prof. Dr. Ertuğrul Çam</span></nav>
-      <h1 class="pagehead__h">Rektör Yardımcısı</h1>
+      <h1 class="pagehead__h sr-only">Rektör Yardımcısı</h1>
     </div>
   </div>
 
@@ -95,7 +84,6 @@
       <button role="tab" id="t-yayinlar" aria-controls="p-yayinlar" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Yayınlar <small data-bind="count.allPubs"></small></button>
       <button role="tab" id="t-projeler" aria-controls="p-projeler" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Projeler <small data-bind="count.projects"></small></button>
       <button role="tab" id="t-tezler" aria-controls="p-tezler" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Tezler <small data-bind="count.theses"></small></button>
-      <button role="tab" id="t-dersler" aria-controls="p-dersler" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/></svg>Dersler</button>
       <button role="tab" id="t-idari" aria-controls="p-idari" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18"/></svg>İdari Görevler</button>
       <button role="tab" id="t-editorluk" aria-controls="p-editorluk" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Editörlük</button>
       <button role="tab" id="t-oduller" aria-controls="p-oduller" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Ödüller</button>
@@ -107,13 +95,11 @@
         <div>
           <h3 class="panel__h">Özgeçmiş</h3>
           <div class="prose" data-render="bio"></div>
-          <h3 class="panel__h">Araştırma Alanları</h3>
-          <ul class="bullets" data-render="researchAreas"></ul>
-          <h3 class="panel__h">Eğitim Bilgileri</h3><ol data-render="education"></ol>
         </div>
         <div>
-          <h3 class="panel__h">Yurt Dışı Deneyim</h3><ul data-render="international"></ul>
-          <h3 class="panel__h">Akademik Unvanlar</h3><ol data-render="ranks"></ol>
+          <h3 class="panel__h">Eğitim Bilgileri</h3><ol data-render="education"></ol>
+          <h3 class="panel__h">Araştırma Alanları</h3>
+          <ul class="bullets" data-render="researchAreas"></ul>
         </div>
       </div>
     </section>
@@ -131,11 +117,6 @@
     <section class="panel" role="tabpanel" id="p-tezler" aria-labelledby="t-tezler" tabindex="0" hidden>
       <h3 class="panel__h">Yönetilen Tezler</h3>
       <div data-render="theses" data-variant="table" data-filter="true"></div>
-    </section>
-
-    <section class="panel" role="tabpanel" id="p-dersler" aria-labelledby="t-dersler" tabindex="0" hidden>
-      <h3 class="panel__h">Verdiği Dersler</h3>
-      <div data-render="courses"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="p-idari" aria-labelledby="t-idari" tabindex="0" hidden>
@@ -173,7 +154,7 @@
   </div>
 </main>
 
-<footer data-render="siteFooter" data-links="#ozgecmis:Özgeçmiş,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tezler,#dersler:Dersler,#idari:İdari Görevler,#editorluk:Editörlük,#oduller:Ödüller,#akademikprofil:Akademik Profil"></footer>
+<footer data-render="siteFooter" data-links="#ozgecmis:Özgeçmiş,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tezler,#idari:İdari Görevler,#editorluk:Editörlük,#oduller:Ödüller,#akademikprofil:Akademik Profil"></footer>
 
 <script src="shared/data/cv.js"></script>
 <script src="shared/js/core.js"></script>
