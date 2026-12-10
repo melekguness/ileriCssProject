@@ -442,4 +442,14 @@
   @media (max-width: 480px) {
     .arc__filters .arc__bar > .arc__field { flex: 1 1 100%; }
   }
+  nav.sf__col { grid-auto-flow: column; grid-template-rows: auto repeat(4, auto); }
+  nav.sf__col .sf__h { grid-row: 1; }
+  @media (max-width: 1240px) {
+    .hdr, .hdr.is-scrolled { background: var(--su-blue); border-bottom-color: var(--su-blue); box-shadow: none; }
+    .hdr .brand__txt b, .hdr.is-scrolled .brand__txt b { color: #fff; }
+    .hdr .brand__txt small, .hdr.is-scrolled .brand__txt small { color: #d5e3f2; }
+    .hdr .nav-toggle, .hdr.is-scrolled .nav-toggle { background: transparent; border-color: rgb(255 255 255 / .4); color: #fff; }
+    .hdr .nav-toggle:hover, .hdr.is-scrolled .nav-toggle:hover { background: rgb(255 255 255 / .12); }
+  }
+  @media (max-width: 1240px) { .hdr .brand__mark { background: #fff; border-radius: 50%; padding: 3px; width: 48px; } }
 }
