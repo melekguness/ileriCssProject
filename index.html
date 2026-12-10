@@ -65,12 +65,22 @@
           <tr><th scope="row">E-posta</th><td><a href="mailto:ertugrul.cam@samsun.edu.tr" data-bind="person.email"></a></td></tr>
         </table>
       </div>
-      <dl class="id-card__stats">
-        <div><dt>Scopus atıf</dt><dd data-bind="metrics.scopus.citations"></dd></div>
-        <div><dt>Scopus h-indeks</dt><dd data-bind="metrics.scopus.hIndex"></dd></div>
-        <div><dt>Scholar atıf</dt><dd data-bind="metrics.scholar.citations"></dd></div>
-        <div><dt>Scholar h-indeks</dt><dd data-bind="metrics.scholar.hIndex"></dd></div>
-      </dl>
+      <div class="metric-card" aria-label="Atıf ve h-indeks değerleri">
+        <section class="metric-src metric-src--scopus">
+          <h3 class="metric-src__name">Scopus</h3>
+          <dl class="metric-src__vals">
+            <div><dd data-bind="metrics.scopus.hIndex"></dd><dt>h-indeks</dt></div>
+            <div><dd data-bind="metrics.scopus.citations"></dd><dt>Toplam atıf</dt></div>
+          </dl>
+        </section>
+        <section class="metric-src metric-src--scholar">
+          <h3 class="metric-src__name">Google Scholar</h3>
+          <dl class="metric-src__vals">
+            <div><dd data-bind="metrics.scholar.hIndex"></dd><dt>h-indeks</dt></div>
+            <div><dd data-bind="metrics.scholar.citations"></dd><dt>Toplam atıf</dt></div>
+          </dl>
+        </section>
+      </div>
     </section>
 
     <section class="card ap-profiles" aria-labelledby="apl">

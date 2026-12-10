@@ -456,4 +456,22 @@
     #profil { display: flex; flex-direction: column; }
     #profil > .ap-profiles { order: 10; margin-top: var(--s-6); }
   }
+  .metric-card { align-self: start; display: grid; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .metric-src { --src: var(--su-blue); position: relative; padding: .95rem 1.1rem 1rem 1.25rem; }
+  .metric-src::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--src); }
+  .metric-src--scholar { --src: var(--su-green); }
+  .metric-src + .metric-src { border-top: 1px solid var(--line); }
+  .metric-src__name { margin: 0 0 .6rem; font: 700 .78rem var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--src); }
+  .metric-src__vals { display: grid; grid-template-columns: auto 1fr; column-gap: 1.75rem; margin: 0; }
+  .metric-src__vals > div { display: grid; gap: .15rem; }
+  .metric-src__vals dd { margin: 0; font: 700 1.9rem/1 var(--f-sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--su-blue-900); }
+  .metric-src__vals dt { font-size: .8rem; color: var(--muted); }
+  @media (max-width: 1000px) {
+    .metric-card { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+    .metric-src + .metric-src { border-top: 0; border-left: 1px solid var(--line); }
+  }
+  @media (max-width: 520px) {
+    .metric-card { grid-template-columns: minmax(0, 1fr); }
+    .metric-src + .metric-src { border-left: 0; border-top: 1px solid var(--line); }
+  }
 }
