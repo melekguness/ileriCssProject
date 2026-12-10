@@ -61,7 +61,7 @@ window.CV = {
     { key: "scopus",  label: "Scopus",           id: "56127315700",         url: "https://www.scopus.com/authid/detail.uri?authorId=56127315700" },
     { key: "yok",     label: "YÖK Akademik",     id: "39024",               url: "https://akademik.yok.gov.tr/academician-details?authorGuidId=8D2187341BA70056" },
     { key: "avesis",  label: "AVESİS",           id: "ertugrul.cam",        url: "https://avesis.samsun.edu.tr/ertugrul.cam" },
-    { key: "wos",     label: "Researcher ID",    id: "F-1416-2018F",        url: "https://www.webofscience.com/wos/author/rid/F-1416-2018F", note: "YÖK CV'sinde (3) F-1416-2018F yazılı ve esas alındı; AVESİS PDF'inde (2) farklı ID (ABB-2611-2020) var — teyit edilecek." }
+    { key: "wos",     label: "Researcher ID",    id: "ABB-2611-2020",       url: "https://www.webofscience.com/wos/author/rid/ABB-2611-2020", note: "AVESİS PDF'indeki ID (ABB-2611-2020) kullanıldı; YÖK CV'sindeki F-1416-2018F bağlantısı Web of Science'ta 'yazar bulunamadı' veriyor." }
   ],
 
   education: [
