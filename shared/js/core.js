@@ -545,7 +545,7 @@
         <p class="sf__muted">${U.esc(CV.person.faculty)}<br>${U.esc(CV.person.department)}</p>
       </div>
       <nav class="sf__col" aria-label="Alt menü"><h2 class="sf__h">Sayfa</h2>${links.map(([h, t]) => `<a href="${h}">${U.esc(t)}</a>`).join("")}</nav>
-      <div class="sf__col"><h2 class="sf__h">Akademik Profiller</h2>${prof.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${U.esc(p.label)}${U.newTab}</a>`).join("")}</div>
+      <div class="sf__col"><h2 class="sf__h">Araştırmacı Kimlikleri</h2>${prof.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${U.esc(p.label)}${U.newTab}</a>`).join("")}</div>
       <div class="sf__col"><h2 class="sf__h">İletişim</h2>
         <a href="mailto:${CV.person.email}">${U.esc(CV.person.email)}</a>
         <a href="https://samsun.edu.tr/" target="_blank" rel="noopener">samsun.edu.tr${U.newTab}</a></div>

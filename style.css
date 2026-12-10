@@ -452,4 +452,8 @@
     .hdr .nav-toggle:hover, .hdr.is-scrolled .nav-toggle:hover { background: rgb(255 255 255 / .12); }
   }
   @media (max-width: 1240px) { .hdr .brand__mark { background: #fff; border-radius: 50%; padding: 3px; width: 48px; } }
+  @media (max-width: 700px) {
+    #profil { display: flex; flex-direction: column; }
+    #profil > .ap-profiles { order: 10; margin-top: var(--s-6); }
+  }
 }

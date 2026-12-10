@@ -34,7 +34,7 @@
     <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç/kapat"><span></span></button>
     <nav id="menu" class="menu" aria-label="Ana menü">
       <a href="#ozgecmis" data-tab-link="ozgecmis">Özgeçmiş</a>
-      <a href="#akademikprofil" data-tab-link="akademikprofil">Akademik Profil</a>
+      <a href="#akademikprofil" data-tab-link="akademikprofil">Akademik Performans</a>
       <a href="#yayinlar" data-tab-link="yayinlar">Yayınlar</a>
       <a href="#projeler" data-tab-link="projeler">Projeler</a>
       <a href="#tezler" data-tab-link="tezler">Tezler</a>
@@ -74,14 +74,14 @@
     </section>
 
     <section class="card ap-profiles" aria-labelledby="apl">
-      <h2 id="apl" class="panel__h">Akademik Profiller</h2>
+      <h2 id="apl" class="panel__h">Araştırmacı Kimlikleri</h2>
       <ul class="profiles" data-render="profiles"></ul>
     </section>
 
     <!-- Sekmeler (ARIA tabs) -->
     <div class="tabs" role="tablist" aria-label="Akademik bilgiler">
       <button role="tab" id="t-ozgecmis" aria-controls="p-ozgecmis" aria-selected="true"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>Özgeçmiş</button>
-      <button role="tab" id="t-akademikprofil" aria-controls="p-akademikprofil" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>Akademik Profil</button>
+      <button role="tab" id="t-akademikprofil" aria-controls="p-akademikprofil" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>Akademik Performans</button>
       <button role="tab" id="t-yayinlar" aria-controls="p-yayinlar" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Yayınlar <small data-bind="count.allPubs"></small></button>
       <button role="tab" id="t-projeler" aria-controls="p-projeler" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Projeler <small data-bind="count.projects"></small></button>
       <button role="tab" id="t-tezler" aria-controls="p-tezler" aria-selected="false" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Tezler <small data-bind="count.theses"></small></button>
@@ -154,7 +154,7 @@
   </div>
 </main>
 
-<footer data-render="siteFooter" data-links="#ozgecmis:Özgeçmiş,#akademikprofil:Akademik Profil,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tezler,#idari:İdari Görevler,#editorluk:Editörlük,#oduller:Ödüller"></footer>
+<footer data-render="siteFooter" data-links="#ozgecmis:Özgeçmiş,#akademikprofil:Akademik Performans,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tezler,#idari:İdari Görevler,#editorluk:Editörlük,#oduller:Ödüller"></footer>
 
 <script src="shared/data/cv.js"></script>
 <script src="shared/js/core.js"></script>
