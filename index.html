@@ -11,15 +11,18 @@
   <meta property="og:site_name" content="Samsun Üniversitesi">
   <meta property="og:title" content="Prof. Dr. Ertuğrul Çam | Samsun Üniversitesi">
   <meta property="og:description" content="Samsun Üniversitesi Rektör Yardımcısı Prof. Dr. Ertuğrul Çam — özgeçmiş, akademik faaliyetler ve idari görevler.">
-  <meta property="og:image" content="shared/img/portre-800.jpg">
+  <meta property="og:image" content="https://melekguness.github.io/ileriCssProject/shared/img/portre-800.jpg">
+  <meta property="og:url" content="https://melekguness.github.io/ileriCssProject/">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://melekguness.github.io/ileriCssProject/shared/img/portre-800.jpg">
+  <link rel="canonical" href="https://melekguness.github.io/ileriCssProject/">
   <meta name="theme-color" content="#044074">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Merriweather:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="shared/img/logo.png">
-  <link rel="stylesheet" href="shared/css/tokens.css?v=20261210b">
-  <link rel="stylesheet" href="shared/css/base.css?v=20261210b">
-  <link rel="stylesheet" href="style.css?v=20261210b">
+  <link rel="stylesheet" href="shared/css/tokens.css?v=202612140351">
+  <link rel="stylesheet" href="shared/css/base.css?v=202612140351">
+  <link rel="stylesheet" href="style.css?v=202612140351">
 </head>
 <body data-no-switch data-concept="sablon-4" id="top">
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -48,7 +51,6 @@
 <main id="icerik">
   <div class="pagehead">
     <div class="wrap">
-      <h1 class="pagehead__h sr-only">Rektör Yardımcısı</h1>
     </div>
   </div>
 
@@ -56,7 +58,7 @@
     <section class="card id-card" aria-labelledby="ad">
       <picture><source type="image/webp" sizes="(max-width: 600px) 130px, 180px" srcset="shared/img/portre-480.webp 480w, shared/img/portre-800.webp 800w, shared/img/portre.webp 1312w"><img class="id-card__photo" src="shared/img/portre-800.jpg" srcset="shared/img/portre-480.jpg 480w, shared/img/portre-800.jpg 800w, shared/img/portre.jpg 1312w" sizes="(max-width: 600px) 130px, 180px" alt="Prof. Dr. Ertuğrul Çam" width="1312" height="1199" decoding="async" fetchpriority="high"></picture>
       <div class="id-card__body">
-        <h2 id="ad" class="id-card__name">Prof. Dr. Ertuğrul Çam</h2>
+        <h1 id="ad" class="id-card__name">Prof. Dr. Ertuğrul Çam</h1>
         <p class="id-card__role">Rektör Yardımcısı</p>
         <table class="kv">
           <tr><th scope="row">Birim</th><td>Dekanlık</td></tr>
@@ -158,7 +160,7 @@
 
     <section class="panel" role="tabpanel" id="p-oduller" aria-labelledby="t-oduller" tabindex="0" hidden>
       <h3 class="panel__h">Ödüller</h3>
-      <ul data-render="awards"></ul>
+      <div data-render="honors"></div>
     </section>
 
   </div>
@@ -166,8 +168,8 @@
 
 <footer data-render="siteFooter" data-links="#ozgecmis:Özgeçmiş,#akademikprofil:Akademik Performans,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tezler,#idari:İdari Görevler,#editorluk:Editörlük,#oduller:Ödüller"></footer>
 
-<script src="shared/data/cv.js?v=20261210b"></script>
-<script src="shared/js/core.js?v=20261210b"></script>
+<script src="shared/data/cv.js?v=202612140351"></script>
+<script src="shared/js/core.js?v=202612140351"></script>
 <script>
   /* Erişilebilir sekmeler (WAI-ARIA Tabs deseni) — ok tuşları, Home/End */
   (function () {

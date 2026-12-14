@@ -5,7 +5,7 @@
 
    Kurallar:
    - Metinler CV'deki gibidir. Yapılan her düzeltme / birleştirme
-     ilgili kayda `note` olarak yazıldı ve docs/veri-dogrulama.md'de listelendi.
+     ilgili kayda `note` olarak yazıldı.
    - Aynı yayının CV'de birden fazla geçtiği durumlarda (aynı DOI veya
      aynı başlık + dergi) kayıt TEK kez tutuldu; `merged` sayısı ham kayıt adedini gösterir.
    - Sayılar (toplamlar) sayfalara elle yazılmaz; core.js bu dosyadan hesaplar.
@@ -50,10 +50,7 @@ window.CV = {
   ],
   bioIsDraft: true,
 
-  metrics: {
-    wos:    { label: "Web of Science", publications: 30, updated: "22.11.2026" },
-    scopus: { label: "Scopus",         publications: 38, updated: "08.12.2026" }
-  },
+  metrics: {},
 
   profiles: [
     { key: "orcid",   label: "ORCID",            id: "0000-0001-6491-9225", url: "https://orcid.org/0000-0001-6491-9225" },

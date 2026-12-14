@@ -305,17 +305,6 @@
     </li>`).join("");
   };
 
-  R.ranks = (el) => {
-    el.classList.add("tl");
-    el.innerHTML = CV.academicRanks.map((r, i) => `<li class="tl__item ${i === 0 ? "is-current" : ""}">
-      <p class="tl__when">${r.year}</p><p class="tl__what">${U.esc(r.rank)}</p><p class="tl__where">${U.esc(r.university)} · ${U.esc(r.unit)}</p></li>`).join("");
-  };
-
-  R.rankCards = (el) => {
-    el.classList.add("carousel"); el.tabIndex = 0; el.setAttribute("aria-label", "Akademik unvanlar, yatay kaydırılabilir");
-    el.innerHTML = CV.academicRanks.map((r, i) => `<li class="rank-card${i === 0 ? " is-current" : ""}"><p class="rank-card__yr">${r.year}</p><h4 class="rank-card__rank">${U.esc(r.rank)}</h4><p class="rank-card__where">${U.esc(r.university)}</p><p class="rank-card__unit">${U.esc(r.unit)}</p></li>`).join("");
-  };
-
   R.admin = (el) => {
     const v = el.dataset.variant || "timeline";
     const limit = Number(el.dataset.limit || 99);
@@ -333,18 +322,9 @@
       <p class="tl__where">${U.esc(r.university)} · ${U.esc(r.unit)}</p></li>`).join("");
   };
 
-  R.awards = (el) => {
-    el.innerHTML = CV.awards.map((a) => `<li class="award">
-      <span class="award__icon">${U.icon.award}</span>
-      <div><p class="award__year">${a.year}</p><h4 class="award__title">${U.esc(a.titleTr)}</h4>
-      <p class="award__en" lang="en">${U.esc(a.title)}</p><p class="award__by">${U.esc(a.by)}</p></div></li>`).join("");
-  };
-
-  R.international = (el) => {
-    el.innerHTML = CV.international.map((x) => `<li class="intl">
-      <span class="intl__icon">${U.icon.globe}</span>
-      <div><p class="intl__year">${x.year}</p><h4 class="intl__inst">${U.esc(x.institution)} <span class="muted">· ${U.esc(x.country)}</span></h4>
-      <p class="intl__prog">${U.esc(x.program)}</p></div></li>`).join("");
+  R.honors = (el) => {
+    const aw = CV.awards.map((a) => `<li class="row row--award"><p class="row__top"><span>${a.year}</span></p><h4 class="row__title">${U.esc(a.titleTr)}</h4><p class="row__sub">${U.esc(a.title)} · ${U.esc(a.by)}</p></li>`).join("");
+    el.innerHTML = `<div class="ed-group ed-group--award"><h4 class="ed-group__h">Uluslararası ödüller <small>${CV.awards.length}</small></h4><ol>${aw}</ol></div>`;
   };
 
   const funderOrder = ["TÜBİTAK", "EPDK", "KOSGEB", "BAP", "Kalkınma Ajansı", "Sanayi Bakanlığı"];
@@ -433,12 +413,6 @@
     });
   };
 
-  R.funders = (el) => {
-    const data = funderOrder.map((f) => [f, CV.projects.filter((p) => p.funder === f).length]).filter(([, n]) => n);
-    const max = Math.max(...data.map((d) => d[1]));
-    el.innerHTML = data.map(([f, n]) => `<li class="hbar"><span class="hbar__label">${f}</span><span class="hbar__track"><span class="hbar__fill" style="--v:${(n / max) * 100}%"></span></span><span class="hbar__n">${n}</span></li>`).join("");
-  };
-
   R.theses = (el) => {
     const v = el.dataset.variant || "list";
     const withFilter = el.dataset.filter === "true";
@@ -463,40 +437,12 @@
     });
   };
 
-  R.courses = (el) => {
-    const v = el.dataset.variant || "table";
-    if (v === "list") {
-      el.innerHTML = CV.courses.map((c) => `<li class="course"><span class="course__t">${U.esc(c.t)}</span><span class="course__m">${c.level} · ${c.hours} saat · ${c.years}</span></li>`).join("");
-      return;
-    }
-    el.innerHTML = `<div class="table-wrap"><table class="tbl"><caption class="sr-only">Verdiği dersler</caption><thead><tr><th scope="col">Ders</th><th scope="col">Düzey</th><th scope="col">Dil</th><th scope="col">Saat</th><th scope="col">Dönem</th></tr></thead>
-      <tbody>${CV.courses.map((c) => `<tr><td data-label="Ders">${U.esc(c.t)}</td><td data-label="Düzey">${c.level}</td><td data-label="Dil">${c.lang}</td><td class="tabular" data-label="Saat">${c.hours}</td><td class="tabular" data-label="Dönem">${c.years}</td></tr>`).join("")}</tbody></table></div>`;
-  };
-
   R.editorships = (el) => {
     const j = CV.editorships.filter((e) => e.kind === "journal");
     const a = CV.editorships.filter((e) => e.kind === "article");
     const li = (e) => `<li class="row"><p class="row__top"><span>${e.y}</span><span class="badge">${U.esc(e.index)}</span></p><h4 class="row__title">${U.esc(e.t)}</h4><p class="row__sub">${U.esc(e.publisher)}</p></li>`;
     el.innerHTML = `<div class="ed-group"><h4 class="ed-group__h">Dergi ve kitap editörlükleri <small>${j.length}</small></h4><ol>${j.map(li).join("")}</ol></div>
       <div class="ed-group"><h4 class="ed-group__h">Makale editörlükleri (SCI-Expanded) <small>${a.length}</small></h4><ol>${a.map(li).join("")}</ol></div>`;
-  };
-
-  R.selectedPubs = (el) => {
-    const n = Number(el.dataset.limit || 6);
-    const prefixes = ["10.1016", "10.1049", "10.1002", "10.3390", "10.1155", "10.1007", "10.1177"];
-    const pick = pubs.filter((p) => p.type === "intl" && p.doi && prefixes.some((x) => p.doi.startsWith(x))).slice(0, n);
-    el.innerHTML = pick.map((p) => pubItem(p, "", { maxAuthors: 4 })).join("");
-  };
-
-  R.recentPubs = (el) => {
-    const n = Number(el.dataset.limit || 5);
-    el.innerHTML = pubs.filter((p) => p.type !== "conf").slice(0, n).map((p) => pubItem(p, "", { maxAuthors: 4 })).join("");
-  };
-
-  R.topics = (el) => {
-    const sorted = [...TOPICS].sort((a, b) => b.count - a.count);
-    el.innerHTML = sorted.map((t) => `<li class="topic" data-topic="${t.k}"><span class="topic__n">${t.count}</span><span class="topic__label">${t.label}</span>
-      <span class="topic__sample">${U.esc((pubs.find((p) => p.topics.includes(t.k)) || {}).t || "")}</span></li>`).join("");
   };
 
   R.yearChart = (el) => {
@@ -542,13 +488,10 @@
         <span class="sf__logo"><img src="${el.dataset.logo || BASE + "img/logo-128.png"}" alt="Samsun Üniversitesi logosu" width="334" height="339"></span>
         <p class="sf__name">Prof. Dr. ${U.esc(CV.person.name)}</p>
         <p>${U.esc(CV.person.university)} ${U.esc(CV.person.currentRole)}</p>
-        <p class="sf__muted">${U.esc(CV.person.faculty)}<br>${U.esc(CV.person.department)}</p>
+        <div class="sf__contact"><span class="sf__contact-label">İletişim</span><a href="mailto:${CV.person.email}">${U.esc(CV.person.email)}</a></div>
       </div>
       <nav class="sf__col" aria-label="Alt menü"><h2 class="sf__h">Sayfa</h2>${links.map(([h, t]) => `<a href="${h}">${U.esc(t)}</a>`).join("")}</nav>
-      <div class="sf__col"><h2 class="sf__h">Araştırmacı Kimlikleri</h2>${prof.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${U.esc(p.label)}${U.newTab}</a>`).join("")}</div>
-      <div class="sf__col"><h2 class="sf__h">İletişim</h2>
-        <a href="mailto:${CV.person.email}">${U.esc(CV.person.email)}</a>
-        <a href="https://samsun.edu.tr/" target="_blank" rel="noopener">samsun.edu.tr${U.newTab}</a></div>
+      <div class="sf__col sf__col--ids"><h2 class="sf__h">Araştırmacı Kimlikleri</h2>${prof.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${U.esc(p.label)}${U.newTab}</a>`).join("")}</div>
     </div>`;
   };
 
