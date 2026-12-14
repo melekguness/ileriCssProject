@@ -223,7 +223,7 @@
       }
       if (grouped) {
         const years = [...new Set(show.map((p) => p.y))];
-        list.innerHTML = years.map((y) => `<section class="arc__year" aria-label="${y}"><h4 class="arc__year-h">${y}</h4><ol class="arc__items">${show.filter((p) => p.y === y).map((p) => pubItem(p, st.q)).join("")}</ol></section>`).join("");
+        list.innerHTML = years.map((y) => `<section class="arc__year" aria-label="${y}"><h3 class="arc__year-h">${y}</h3><ol class="arc__items">${show.filter((p) => p.y === y).map((p) => pubItem(p, st.q)).join("")}</ol></section>`).join("");
       } else {
         list.innerHTML = `<ol class="arc__items">${show.map((p) => pubItem(p, st.q)).join("")}</ol>`;
       }
@@ -299,7 +299,7 @@
   R.education = (el) => {
     el.innerHTML = CV.education.map((e) => `<li class="edu">
       <p class="edu__when">${e.start} – ${e.end}</p>
-      <h4 class="edu__degree">${U.esc(e.degree)}</h4>
+      <h3 class="edu__degree">${U.esc(e.degree)}</h3>
       <p class="edu__where">${U.esc(e.university)} · ${U.esc(e.field)}</p>
       ${e.thesis ? `<p class="edu__thesis"><span>Tez:</span> ${U.esc(e.thesis)}</p>` : ""}
     </li>`).join("");
@@ -312,7 +312,7 @@
     if (v === "cards") {
       el.innerHTML = items.map((r) => `<li class="role-card ${r.current ? "is-current" : ""}">
         <p class="role-card__when">${U.range(r.start, r.end, r.current)}</p>
-        <h4 class="role-card__role">${U.esc(r.role)}</h4>
+        <h3 class="role-card__role">${U.esc(r.role)}</h3>
         <p class="role-card__unit">${U.esc(r.unit)}</p><p class="role-card__uni">${U.esc(r.university)}</p></li>`).join("");
       return;
     }
@@ -324,7 +324,7 @@
 
   R.honors = (el) => {
     const aw = CV.awards.map((a) => `<li class="row row--award"><p class="row__top"><span>${a.year}</span></p><h4 class="row__title">${U.esc(a.titleTr)}</h4><p class="row__sub">${U.esc(a.title)} · ${U.esc(a.by)}</p></li>`).join("");
-    el.innerHTML = `<div class="ed-group ed-group--award"><h4 class="ed-group__h">Uluslararası ödüller <small>${CV.awards.length}</small></h4><ol>${aw}</ol></div>`;
+    el.innerHTML = `<div class="ed-group ed-group--award"><h3 class="ed-group__h">Uluslararası ödüller <small>${CV.awards.length}</small></h3><ol>${aw}</ol></div>`;
   };
 
   const funderOrder = ["TÜBİTAK", "EPDK", "KOSGEB", "BAP", "Kalkınma Ajansı", "Sanayi Bakanlığı"];
@@ -336,9 +336,9 @@
     const row = (p) => {
       const lead = p.leader ? (U.isMe(p.leader) ? `<span class="lead lead--me">Yürütücü</span>` : `<span class="lead">Yürütücü: ${U.esc(U.person(p.leader))}</span>`) : "";
       if (v === "cards") return `<li class="proj-card" data-funder="${p.funder}"><p class="proj-card__top"><span class="prog">${U.esc(p.program)}</span><span class="proj-card__yr">${U.range(p.start, p.end)}</span></p>
-        <h4 class="proj-card__title">${U.esc(p.t)}</h4>${p.detail ? `<p class="proj-card__detail">${U.esc(p.detail)}</p>` : ""}${lead}</li>`;
+        <h3 class="proj-card__title">${U.esc(p.t)}</h3>${p.detail ? `<p class="proj-card__detail">${U.esc(p.detail)}</p>` : ""}${lead}</li>`;
       return `<li class="row" data-funder="${p.funder}"><p class="row__top"><span class="prog">${U.esc(p.program)}</span><span>${U.range(p.start, p.end)}</span>${lead}</p>
-        <h4 class="row__title">${U.esc(p.t)}</h4>${p.detail ? `<p class="row__sub">${U.esc(p.detail)}</p>` : ""}</li>`;
+        <h3 class="row__title">${U.esc(p.t)}</h3>${p.detail ? `<p class="row__sub">${U.esc(p.detail)}</p>` : ""}</li>`;
     };
     if (v === "gantt") {
       // Etkileşimli proje zaman çizelgesi: kurum filtresi, sıralama, satır detayı
@@ -424,7 +424,7 @@
         <tbody>${items.map((t) => `<tr data-level="${t.level}"><td class="tabular" data-label="Yıl">${t.y}</td><td data-label="Tez başlığı">${U.esc(t.t)}</td><td data-label="Düzey">${t.level}</td><td data-label="Üniversite">${U.esc(t.u)}</td><td data-label="Durum">${st(t)}</td></tr>`).join("")}</tbody></table></div>`;
     } else {
       body = `<ol class="thesis-list">${items.map((t) => `<li class="row thesis" data-level="${t.level}"><p class="row__top"><span class="prog">${t.level}</span><span>${t.y}</span>${st(t)}</p>
-        <h4 class="row__title">${U.esc(t.t)}</h4><p class="row__sub">${U.esc(t.u)}</p></li>`).join("")}</ol>`;
+        <h3 class="row__title">${U.esc(t.t)}</h3><p class="row__sub">${U.esc(t.u)}</p></li>`).join("")}</ol>`;
     }
     el.innerHTML = `${withFilter ? `<div class="arc__facets" role="group" aria-label="Tez düzeyi">
       <button class="chip" type="button" data-tf="all" aria-pressed="true">Tümü <small>${items.length}</small></button>
@@ -441,8 +441,8 @@
     const j = CV.editorships.filter((e) => e.kind === "journal");
     const a = CV.editorships.filter((e) => e.kind === "article");
     const li = (e) => `<li class="row"><p class="row__top"><span>${e.y}</span><span class="badge">${U.esc(e.index)}</span></p><h4 class="row__title">${U.esc(e.t)}</h4><p class="row__sub">${U.esc(e.publisher)}</p></li>`;
-    el.innerHTML = `<div class="ed-group"><h4 class="ed-group__h">Dergi ve kitap editörlükleri <small>${j.length}</small></h4><ol>${j.map(li).join("")}</ol></div>
-      <div class="ed-group"><h4 class="ed-group__h">Makale editörlükleri (SCI-Expanded) <small>${a.length}</small></h4><ol>${a.map(li).join("")}</ol></div>`;
+    el.innerHTML = `<div class="ed-group"><h3 class="ed-group__h">Dergi ve kitap editörlükleri <small>${j.length}</small></h3><ol>${j.map(li).join("")}</ol></div>
+      <div class="ed-group"><h3 class="ed-group__h">Makale editörlükleri (SCI-Expanded) <small>${a.length}</small></h3><ol>${a.map(li).join("")}</ol></div>`;
   };
 
   R.yearChart = (el) => {
@@ -467,7 +467,7 @@
     el.innerHTML = fields.map(([title, f]) => {
       const vals = sources.map(([k, l]) => ({ l, v: CV.metrics[k]?.[f] }));
       const max = Math.max(1, ...vals.map((x) => x.v || 0));
-      return `<div class="hbar-group"><h4 class="hbar-group__h">${title}</h4>${vals.map((x) => hbar(x.l, x.v, max)).join("")}</div>`;
+      return `<div class="hbar-group"><h3 class="hbar-group__h">${title}</h3>${vals.map((x) => hbar(x.l, x.v, max)).join("")}</div>`;
     }).join("");
   };
 

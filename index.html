@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Merriweather:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="shared/img/logo.png">
-  <link rel="stylesheet" href="shared/css/tokens.css?v=202612140351">
-  <link rel="stylesheet" href="shared/css/base.css?v=202612140351">
-  <link rel="stylesheet" href="style.css?v=202612140351">
+  <link rel="stylesheet" href="shared/css/tokens.css?v=202612140923">
+  <link rel="stylesheet" href="shared/css/base.css?v=202612140923">
+  <link rel="stylesheet" href="style.css?v=202612140923">
 </head>
 <body data-no-switch data-concept="sablon-4" id="top">
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -69,14 +69,14 @@
       </div>
       <div class="metric-card" aria-label="Atıf ve h-indeks değerleri">
         <section class="metric-src metric-src--scopus">
-          <h3 class="metric-src__name">Scopus</h3>
+          <p class="metric-src__name">Scopus</p>
           <dl class="metric-src__vals">
             <div><dd data-bind="metrics.scopus.hIndex"></dd><dt>h-indeks</dt></div>
             <div><dd data-bind="metrics.scopus.citations"></dd><dt>Toplam atıf</dt></div>
           </dl>
         </section>
         <section class="metric-src metric-src--scholar">
-          <h3 class="metric-src__name">Google Scholar</h3>
+          <p class="metric-src__name">Google Scholar</p>
           <dl class="metric-src__vals">
             <div><dd data-bind="metrics.scholar.hIndex"></dd><dt>h-indeks</dt></div>
             <div><dd data-bind="metrics.scholar.citations"></dd><dt>Toplam atıf</dt></div>
@@ -105,12 +105,12 @@
     <section class="panel" role="tabpanel" id="p-ozgecmis" aria-labelledby="t-ozgecmis" tabindex="0">
       <div class="grid2">
         <div>
-          <h3 class="panel__h">Özgeçmiş</h3>
+          <h2 class="panel__h">Özgeçmiş</h2>
           <div class="prose" data-render="bio"></div>
         </div>
         <div>
-          <h3 class="panel__h">Eğitim Bilgileri</h3><ol data-render="education"></ol>
-          <h3 class="panel__h">Araştırma Alanları</h3>
+          <h2 class="panel__h">Eğitim Bilgileri</h2><ol data-render="education"></ol>
+          <h2 class="panel__h">Araştırma Alanları</h2>
           <ul class="bullets" data-render="researchAreas"></ul>
         </div>
       </div>
@@ -119,47 +119,47 @@
     <section class="panel" role="tabpanel" id="p-akademikprofil" aria-labelledby="t-akademikprofil" tabindex="0" hidden>
       <div class="grid2 ap-top">
         <div class="ap-card">
-          <h3 class="panel__h">Yıllara Göre Yayınlar</h3>
+          <h2 class="panel__h">Yıllara Göre Yayınlar</h2>
           <div class="ap-card__body" data-render="yearChart"></div>
         </div>
         <div class="ap-card">
-          <h3 class="panel__h">Atıf ve h-indeks</h3>
+          <h2 class="panel__h">Atıf ve h-indeks</h2>
           <div class="ap-card__body" data-render="metricBars"></div>
         </div>
       </div>
       <div class="ap-card ap-types">
-        <h3 class="panel__h">Yayın Türü Dağılımı</h3>
+        <h2 class="panel__h">Yayın Türü Dağılımı</h2>
         <div class="ap-card__body" data-render="typeBars"></div>
       </div>
     </section>
 
     <section class="panel" role="tabpanel" id="p-yayinlar" aria-labelledby="t-yayinlar" tabindex="0" hidden>
-      <h3 class="panel__h">Yayınlar</h3>
+      <h2 class="panel__h">Yayınlar</h2>
       <div data-render="archive" data-page="15" data-group="none"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="p-projeler" aria-labelledby="t-projeler" tabindex="0" hidden>
-      <h3 class="panel__h">Desteklenen Projeler</h3>
+      <h2 class="panel__h">Desteklenen Projeler</h2>
       <div data-render="projects" data-filter="true"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="p-tezler" aria-labelledby="t-tezler" tabindex="0" hidden>
-      <h3 class="panel__h">Yönetilen Tezler</h3>
+      <h2 class="panel__h">Yönetilen Tezler</h2>
       <div data-render="theses" data-variant="table" data-filter="true"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="p-idari" aria-labelledby="t-idari" tabindex="0" hidden>
-      <h3 class="panel__h">Akademik İdari Deneyim</h3>
+      <h2 class="panel__h">Akademik İdari Deneyim</h2>
       <ol data-render="admin"></ol>
     </section>
 
     <section class="panel" role="tabpanel" id="p-editorluk" aria-labelledby="t-editorluk" tabindex="0" hidden>
-      <h3 class="panel__h">Editörlük</h3>
+      <h2 class="panel__h">Editörlük</h2>
       <div data-render="editorships"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="p-oduller" aria-labelledby="t-oduller" tabindex="0" hidden>
-      <h3 class="panel__h">Ödüller</h3>
+      <h2 class="panel__h">Ödüller</h2>
       <div data-render="honors"></div>
     </section>
 
@@ -168,8 +168,8 @@
 
 <footer data-render="siteFooter" data-links="#ozgecmis:Özgeçmiş,#akademikprofil:Akademik Performans,#yayinlar:Yayınlar,#projeler:Projeler,#tezler:Tezler,#idari:İdari Görevler,#editorluk:Editörlük,#oduller:Ödüller"></footer>
 
-<script src="shared/data/cv.js?v=202612140351"></script>
-<script src="shared/js/core.js?v=202612140351"></script>
+<script src="shared/data/cv.js?v=202612140923"></script>
+<script src="shared/js/core.js?v=202612140923"></script>
 <script>
   /* Erişilebilir sekmeler (WAI-ARIA Tabs deseni) — ok tuşları, Home/End */
   (function () {

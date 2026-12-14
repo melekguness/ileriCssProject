@@ -503,4 +503,16 @@
   .ed-group--award .row { border-left: 3px solid var(--su-red); background: var(--su-blue-50); margin-top: .6rem; border-radius: 0 6px 6px 0; padding-block: 1.2rem; }
   .ed-group--award .row__title { font-size: var(--t-md); font-weight: 700; color: var(--su-blue); }
   .ed-group--award .row__top > span:first-child { font-size: var(--t-sm); font-weight: 700; }
+  .sf__col a, .sf__contact a, .id-card a, .kv a { display: inline-flex; align-items: center; min-height: 24px; }
+  .panel__h { display: flex; align-items: flex-start; text-wrap: pretty; }
+  .panel__h::before { flex: none; margin-top: .22em; height: 1em; vertical-align: baseline; }
+  .ed-group__h { align-items: flex-start; text-wrap: pretty; }
+  .ed-group__h small { flex: none; margin-top: .1rem; }
+  h3.row__title, h3.proj-card__title, h3.role-card__role, h3.arc__year-h { font-size: 1em; }
+  @media (forced-colors: active) {
+    .panel, .card, .metric-card, .ed-group--award .row, .badge, .tabs [role="tab"] { border: 1px solid CanvasText; }
+    .tabs [role="tab"][aria-selected="true"] { border-color: Highlight; background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .panel__h::before, .metric-src::before { background: CanvasText; forced-color-adjust: none; }
+    :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  }
 }
